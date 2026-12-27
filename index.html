@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do it｜DIY 香氛・手作生活教學</title>
+  <link rel="icon" type="image/png" href="./Do_it_期末網站素材包/01_品牌素材/do-it-emblem.png" />
+  <meta name="description" content="Do it 提供七門日常香氛與手作體驗課程，涵蓋沐浴淨化時光、感官舒壓儀式與隨身守護小物三大系列。零基礎友善，歡迎透過 LINE 詢問。" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Serif TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F3',
+            linen: '#F2EDE3',
+            rule: '#DDD5C5',
+            olive: {
+              DEFAULT: '#46583D',
+              dark: '#33412C',
+              soft: '#E6EBE1',
+            },
+            wood: {
+              DEFAULT: '#9F7B52',
+              ink: '#7A5B3A',
+            },
+            ink: {
+              DEFAULT: '#262D23',
+              muted: '#555F4F',
+            },
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF8F3;
+      color: #262D23;
+      scrollbar-color: #B9B09F #FAF8F3;
+    }
+
+    body {
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F3;
+      color: #262D23;
+      overflow-x: hidden;
+      font-feature-settings: "tnum" on;
+    }
+
+    ::selection {
+      background-color: #DCE4D7;
+      color: #262D23;
+    }
+
+    *:focus-visible {
+      outline: 2px solid #46583D;
+      outline-offset: 3px;
+    }
+
+    /* Editorial hairline links */
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding-bottom: 3px;
+      border-bottom: 1px solid currentColor;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), gap 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-link:hover {
+      opacity: 0.72;
+      gap: 0.7rem;
+    }
+
+    /* Header navigation underline */
+    .nav-link {
+      position: relative;
+      padding-block: 4px;
+      transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background-color: #46583D;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Underline filter / tab buttons */
+    .tab-underline {
+      position: relative;
+      padding-block: 10px;
+      transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background-color: #262D23;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-underline.is-active {
+      color: #262D23;
+      font-weight: 500;
+    }
+
+    .tab-underline.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Subtle editorial image hover zoom */
+    .photo-frame {
+      overflow: hidden;
+      background-color: #EAE3D5;
+    }
+
+    .photo-frame img {
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .group:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* Page transitions */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: pageReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Right-side course detail drawer */
+    #course-drawer {
+      visibility: hidden;
+      pointer-events: none;
+      transition: visibility 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #course-drawer.is-open {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #course-drawer-backdrop {
+      opacity: 0;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #course-drawer.is-open #course-drawer-backdrop {
+      opacity: 1;
+    }
+
+    #course-drawer-panel {
+      transform: translateX(100%);
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #course-drawer.is-open #course-drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Headings balance */
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    /* Interactive editorial option buttons */
+    .option-row {
+      border: 1px solid #DDD5C5;
+      background-color: #FAF8F3;
+      border-radius: 2px;
+      transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .option-row:hover:not(:disabled) {
+      border-color: #46583D;
+      background-color: #F2EDE3;
+    }
+
+    .option-row.is-selected {
+      border-color: #46583D;
+      background-color: #E6EBE1;
+    }
+
+    .option-row.is-correct {
+      border-color: #33412C;
+      background-color: #E6EBE1;
+    }
+
+    .option-row.is-wrong {
+      border-color: #8E4A3B;
+      background-color: #F4ECE8;
+    }
+
+    /* Progress bar hairline */
+    .progress-track {
+      height: 2px;
+      background-color: #DDD5C5;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #46583D;
+      transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth accordion disclosure */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-body[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-body-inner {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+  <!-- =====================================================================
+       全站固定導覽列
+       頂部採用簡潔 serif「Do it」字標，完整直式 Logo 呈現於品牌頁與頁尾，
+       避免將正方形圖文標誌壓縮至 44px 高度而失真。
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-rule">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14">
+      <div class="flex items-center justify-between h-[72px]">
+
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          class="flex items-center gap-3 text-left"
+          aria-label="回到 Do it 首頁"
+        >
+          <img
+            src="./Do_it_期末網站素材包/01_品牌素材/do-it-emblem.png"
+            alt="Do it 品牌徽章"
+            class="h-11 w-11 object-contain mix-blend-multiply shrink-0"
+          />
+          <span class="flex items-baseline gap-2.5">
+            <span class="font-serif text-[25px] font-semibold tracking-[0.06em] text-olive leading-none">Do it</span>
+            <span class="hidden sm:inline text-[12px] tracking-[0.14em] text-ink-muted">香氛手作生活</span>
+          </span>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-8 lg:gap-10" aria-label="主導覽列">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link is-active text-[14px] tracking-[0.08em] text-olive font-medium">
+            首頁
+          </button>
+          <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link text-[14px] tracking-[0.08em] text-ink-muted hover:text-ink">
+            品牌故事
+          </button>
+          <button type="button" data-nav="diy-class" onclick="navigateTo('diy-class')" class="nav-link text-[14px] tracking-[0.08em] text-ink-muted hover:text-ink">
+            手作課程
+          </button>
+          <button type="button" data-nav="fun" onclick="navigateTo('fun')" class="nav-link text-[14px] tracking-[0.08em] text-ink-muted hover:text-ink">
+            香氣互動
+          </button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link text-[14px] tracking-[0.08em] text-ink-muted hover:text-ink">
+            聯絡我們
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <a
+            href="https://line.me/ti/p/pgmFMiS6_h"
+            data-line-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center px-5 py-2.5 bg-olive hover:bg-olive-dark text-paper text-[13px] tracking-[0.1em] font-medium rounded-[2px] transition-colors"
+          >
+            LINE課程詢問
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            onclick="toggleMobileMenu()"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="開啟選單"
+            class="md:hidden p-2 -mr-2 text-ink hover:text-olive transition-colors"
+          >
+            <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 手機版選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-rule">
+      <div class="px-6 py-6 flex flex-col divide-y divide-rule/70">
+        <button type="button" data-mobile-nav="home" onclick="navigateTo('home')" class="py-3.5 text-left text-[15px] tracking-[0.06em] text-olive font-medium">
+          首頁
+        </button>
+        <button type="button" data-mobile-nav="about" onclick="navigateTo('about')" class="py-3.5 text-left text-[15px] tracking-[0.06em] text-ink-muted">
+          品牌故事
+        </button>
+        <button type="button" data-mobile-nav="diy-class" onclick="navigateTo('diy-class')" class="py-3.5 text-left text-[15px] tracking-[0.06em] text-ink-muted">
+          手作課程
+        </button>
+        <button type="button" data-mobile-nav="fun" onclick="navigateTo('fun')" class="py-3.5 text-left text-[15px] tracking-[0.06em] text-ink-muted">
+          香氣互動
+        </button>
+        <button type="button" data-mobile-nav="contact" onclick="navigateTo('contact')" class="py-3.5 text-left text-[15px] tracking-[0.06em] text-ink-muted">
+          聯絡我們
+        </button>
+        <div class="pt-5">
+          <a
+            href="https://line.me/ti/p/pgmFMiS6_h"
+            data-line-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center w-full py-3.5 bg-olive text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px]"
+          >
+            LINE課程詢問
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================================================================
+         頁面 1：首頁 HOME（雜誌式大圖留白・非對稱節奏）
+         =================================================================== -->
+    <section id="page-home" class="page-view is-active">
+
+      <!-- 1. 主視覺開場 -->
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pt-12 pb-16 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+
+          <div class="lg:col-span-5 space-y-7 pb-0 lg:pb-4">
+            <h1 class="font-serif text-[34px] sm:text-[42px] lg:text-[48px] font-medium leading-[1.3] tracking-[0.02em] text-ink">
+              親手創作，<br />讓植物香氣走進日常
+            </h1>
+
+            <p class="text-[15px] sm:text-[16px] leading-[1.85] text-ink-muted max-w-[30em]">
+              Do it 提供三大系列、共七門日常香氛與手作課程。零基礎也能在清楚引導下完成作品，所有體驗皆透過 LINE 一對一洽詢。
+            </p>
+
+            <div class="flex flex-wrap items-center gap-6 pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('diy-class', 'all')"
+                class="px-7 py-3.5 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+              >
+                瀏覽手作課程
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('fun', 'quiz')"
+                class="editorial-link text-[14px] tracking-[0.06em] text-ink"
+              >
+                探索香氣互動
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <figure>
+              <div class="photo-frame aspect-[3/2] w-full rounded-[2px]">
+                <img
+                  data-hero-img
+                  src="./Do_it_期末網站素材包/02_首頁與分類視覺/home-main-visual.png"
+                  alt="Do it 手作桌面陳列：純草本精油洗髮餅、絲滑植萃身體按摩乳液、潤澤蜂蜜香氛護唇膏、天然乾燥植物香氛袋與自然光影"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+              <figcaption class="mt-3 text-[12px] tracking-[0.04em] text-ink-muted text-right">
+                七項日常手作作品的情境示意
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. 品牌理念宣言（無方塊卡片・細線編輯排版） -->
+      <div class="bg-linen border-y border-rule">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-20 md:py-24">
+          <p class="font-serif text-[22px] sm:text-[26px] md:text-[30px] leading-[1.6] text-ink max-w-[30em]">
+            我們不追求快速量產，而是陪你在揉合、調香與裝填的過程中，留一段專注且放鬆的雙手時光。
+          </p>
+
+          <div class="mt-14 pt-8 border-t border-rule grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+            <div class="space-y-2.5">
+              <h2 class="font-serif text-[18px] font-medium text-ink">親手參與</h2>
+              <p class="text-[14px] sm:text-[15px] leading-[1.8] text-ink-muted">
+                從認識素材、挑選氣味到最後成型，每一個步驟都由你親自完成。
+              </p>
+            </div>
+            <div class="space-y-2.5">
+              <h2 class="font-serif text-[18px] font-medium text-ink">融入生活</h2>
+              <p class="text-[14px] sm:text-[15px] leading-[1.8] text-ink-muted">
+                作品不是課堂擺設，而是能帶回沐浴、休憩與外出的日常陪伴。
+              </p>
+            </div>
+            <div class="space-y-2.5">
+              <h2 class="font-serif text-[18px] font-medium text-ink">零基礎友善</h2>
+              <p class="text-[14px] sm:text-[15px] leading-[1.8] text-ink-muted">
+                不需事先具備調香經驗，依循步驟引導就能自在完成第一件作品。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 三大獨立課程系列導覽（交替圖文・各自獨立成行） -->
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-20 md:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-rule mb-16 md:mb-20">
+          <div class="space-y-2">
+            <h2 class="font-serif text-[28px] sm:text-[34px] font-medium text-ink">三大手作課程系列</h2>
+            <p class="text-[15px] text-ink-muted">依使用場景獨立分為三個系列，共七項課程。</p>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('diy-class', 'all')"
+            class="editorial-link text-[14px] tracking-[0.06em] text-olive self-start sm:self-auto"
+          >
+            查看全部七項課程
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-20 md:space-y-28">
+
+          <!-- 系列一：沐浴淨化時光 (2) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-7">
+              <button
+                type="button"
+                onclick="navigateTo('diy-class', 'bath')"
+                class="block w-full text-left photo-frame aspect-[3/2] rounded-[2px]"
+                aria-label="前往沐浴淨化時光系列課程"
+              >
+                <img
+                  src="./Do_it_期末網站素材包/03_七項課程圖片/course-shampoo-bar.png"
+                  alt="純草本精油洗髮餅陳列於木盤上，搭配迷迭香、薰衣草與洋甘菊"
+                  class="w-full h-full object-cover object-center"
+                />
+              </button>
+            </div>
+            <div class="lg:col-span-5 space-y-5">
+              <p class="text-[13px] tracking-[0.08em] text-wood-ink">2 項課程</p>
+              <h3 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">沐浴淨化時光</h3>
+              <p class="text-[15px] leading-[1.85] text-ink-muted max-w-[26em]">
+                為早晚的清潔時刻加入柔和植物氣息，親手完成固態洗沐與綿密慕斯。
+              </p>
+              <p class="text-[14px] text-ink pt-1 border-t border-rule/80">
+                純草本精油洗髮餅・植萃胺基酸潔顏慕斯
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('diy-class', 'bath')"
+                  class="editorial-link text-[14px] tracking-[0.06em] text-olive font-medium"
+                >
+                  探索沐浴淨化時光
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 系列二：感官舒壓儀式 (2) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-7 lg:order-2">
+              <button
+                type="button"
+                onclick="navigateTo('diy-class', 'relax')"
+                class="block w-full text-left photo-frame aspect-[3/2] rounded-[2px]"
+                aria-label="前往感官舒壓儀式系列課程"
+              >
+                <img
+                  src="./Do_it_期末網站素材包/03_七項課程圖片/course-herbal-sachet.png"
+                  alt="天然乾燥植物香氛袋，周圍搭配乾燥玫瑰、洋甘菊與薰衣草"
+                  class="w-full h-full object-cover object-center"
+                />
+              </button>
+            </div>
+            <div class="lg:col-span-5 lg:order-1 space-y-5">
+              <p class="text-[13px] tracking-[0.08em] text-wood-ink">2 項課程</p>
+              <h3 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">感官舒壓儀式</h3>
+              <p class="text-[15px] leading-[1.85] text-ink-muted max-w-[26em]">
+                適合居家書桌、衣櫃與睡前放慢步調，以乾燥植物香氛袋與溫潤按摩乳液營造休憩氛圍。
+              </p>
+              <p class="text-[14px] text-ink pt-1 border-t border-rule/80">
+                天然乾燥植物香氛袋・絲滑植萃身體按摩乳液
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('diy-class', 'relax')"
+                  class="editorial-link text-[14px] tracking-[0.06em] text-olive font-medium"
+                >
+                  探索感官舒壓儀式
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 系列三：隨身守護小物 (3) -->
+          <article class="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div class="lg:col-span-7">
+              <button
+                type="button"
+                onclick="navigateTo('diy-class', 'care')"
+                class="block w-full text-left photo-frame aspect-[3/2] rounded-[2px]"
+                aria-label="前往隨身守護小物系列課程"
+              >
+                <img
+                  src="./Do_it_期末網站素材包/03_七項課程圖片/course-mugwort-mint-balm.png"
+                  alt="清涼草本艾草薄荷膏與新鮮薄荷葉、乾燥艾草陳列於木盤上"
+                  class="w-full h-full object-cover object-center"
+                />
+              </button>
+            </div>
+            <div class="lg:col-span-5 space-y-5">
+              <p class="text-[13px] tracking-[0.08em] text-wood-ink">3 項課程</p>
+              <h3 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">隨身守護小物</h3>
+              <p class="text-[15px] leading-[1.85] text-ink-muted max-w-[26em]">
+                輕巧好放進隨身包的三款植感小物，陪伴通勤、旅行與日常外出時刻。
+              </p>
+              <p class="text-[14px] text-ink pt-1 border-t border-rule/80">
+                潤澤蜂蜜香氛護唇膏・古法浸泡天然紫草膏・清涼草本艾草薄荷膏
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="navigateTo('diy-class', 'care')"
+                  class="editorial-link text-[14px] tracking-[0.06em] text-olive font-medium"
+                >
+                  探索隨身守護小物
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- 4. 香氣互動預告（雙圖實拍植物對照） -->
+      <div class="bg-linen border-y border-rule">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-20 md:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <div class="lg:col-span-5 space-y-6">
+              <h2 class="font-serif text-[26px] sm:text-[34px] font-medium leading-[1.35] text-ink">
+                還沒決定從哪款香氣開始？
+              </h2>
+              <p class="text-[15px] leading-[1.85] text-ink-muted max-w-[28em]">
+                透過五題生活情境測驗找出適合的雙重香氣組合，或在植物小學堂認識十種常見植物與日常手作應用。
+              </p>
+              <div class="flex flex-wrap items-center gap-6 pt-1">
+                <button
+                  type="button"
+                  onclick="navigateTo('fun', 'quiz')"
+                  class="px-6 py-3 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+                >
+                  開始香氣測驗
+                </button>
+                <button
+                  type="button"
+                  onclick="navigateTo('fun', 'school')"
+                  class="editorial-link text-[14px] tracking-[0.06em] text-ink"
+                >
+                  進入植物小學堂
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6">
+              <figure>
+                <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                  <img
+                    src="./Do_it_植物小學堂圖片素材/plant-eucalyptus.png"
+                    alt="帶露珠的尤加利枝葉與木碗"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="mt-2.5 text-[13px] text-ink-muted">尤加利 Eucalyptus</figcaption>
+              </figure>
+              <figure>
+                <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                  <img
+                    src="./Do_it_植物小學堂圖片素材/plant-chamomile.png"
+                    alt="新鮮與乾燥洋甘菊花朵陳列於木板上"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption class="mt-2.5 text-[13px] text-ink-muted">洋甘菊 Chamomile</figcaption>
+              </figure>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 沉穩收尾呼籲區（純色深橄欖・無光暈裝飾） -->
+      <div class="bg-olive text-paper">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-20 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div class="space-y-2.5 max-w-xl">
+            <h2 class="font-serif text-[24px] sm:text-[30px] font-medium">想了解開課時間與課程細節？</h2>
+            <p class="text-[15px] leading-[1.75] text-paper/85">
+              本網站不設購物車或線上付款，所有課程諮詢統一透過 LINE 一對一聯繫。
+            </p>
+          </div>
+          <a
+            href="https://line.me/ti/p/pgmFMiS6_h"
+            data-line-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="self-start md:self-auto px-7 py-3.5 bg-paper text-olive hover:bg-linen text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors whitespace-nowrap"
+          >
+            LINE聯繫
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         頁面 2：品牌故事 ABOUT
+         =================================================================== -->
+    <section id="page-about" class="page-view">
+
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pt-14 pb-16 md:pt-20 md:pb-20 border-b border-rule">
+        <div class="max-w-2xl space-y-5">
+          <h1 class="font-serif text-[34px] sm:text-[42px] font-medium leading-[1.28] text-ink">
+            關於 Do it
+          </h1>
+          <p class="text-[16px] leading-[1.85] text-ink-muted">
+            從一個想「親自動手試試看」的單純念頭出發，把植物香氣與手作練習帶回每天的洗沐、休憩與外出日常。
+          </p>
+        </div>
+      </div>
+
+      <!-- 品牌故事：非對稱雜誌圖文 -->
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div class="lg:col-span-6">
+            <figure>
+              <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                <img
+                  src="./Do_it_植物小學堂圖片素材/plant-rosemary.png"
+                  alt="新鮮迷迭香枝條置於木桌上"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <figcaption class="mt-2.5 text-[12px] text-ink-muted">
+                品牌故事素材示意：迷迭香 Rosemary
+              </figcaption>
+            </figure>
+          </div>
+          <div class="lg:col-span-6 space-y-5 lg:pt-2">
+            <h2 class="font-serif text-[26px] sm:text-[30px] font-medium text-ink">品牌故事</h2>
+            <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+              Do it 的故事，始於對自然生活與手作創造的熱愛。<br />
+              我們發現，在忙碌的日常中，人們逐漸忽略了生活與自然的連結，也少了親手創造、體驗生活的機會。
+            </p>
+            <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+              因此，我們創立了 <strong class="font-medium text-ink">Do it</strong>，希望透過多元的手作課程，將植物、香氛與生活美學融入日常，讓每個人都能透過雙手，探索素材的可能性，創造屬於自己的生活作品。
+            </p>
+            <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+              今天，我們仍然堅持 <strong class="font-medium text-ink">自然、創意、分享與永續</strong> 的價值，致力於推廣手作教育，讓DIY不只是製作一件作品，更是一場認識自然、療癒自己、實踐環保的生活體驗。
+            </p>
+            <p class="font-serif text-[19px] sm:text-[21px] font-medium text-olive leading-[1.6] pt-4 border-t border-rule max-w-[28em]">
+              Do it，讓喜歡的生活，從親手創造開始。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 講師介紹 -->
+      <div class="bg-linen border-y border-rule">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div class="lg:col-span-5">
+              <figure class="max-w-sm">
+                <div class="photo-frame aspect-[3/4] w-full rounded-[2px]">
+                  <img
+                    src="./Do_it_期末網站素材包/01_品牌素材/instructor-yichen.jpg"
+                    alt="Do it 手作教學講師依宸於木質香氛工作室桌前之形象照"
+                    class="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <figcaption class="mt-2.5 text-[12px] text-ink-muted">
+                  依宸｜Do it 創作教學者
+                </figcaption>
+              </figure>
+            </div>
+            <div class="lg:col-span-7 space-y-5">
+              <h2 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">依宸</h2>
+              <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+                我是依宸，一位熱愛手作與生活美學的創作教學者。
+              </p>
+              <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+                以「手作體驗與生活美學」為核心，結合香氛、草本與生活素材，設計多元的 DIY 手作課程。
+              </p>
+              <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[34em]">
+                透過親手製作、創意探索與生活分享，陪伴不同年齡的學員體驗手作樂趣，將創作融入日常，發現生活中的美好。
+              </p>
+              <div class="pt-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('diy-class', 'all')"
+                  class="editorial-link text-[14px] tracking-[0.06em] text-olive font-medium"
+                >
+                  瀏覽三大系列課程
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 原始品牌標誌完整展示 -->
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-4 flex justify-center md:justify-start">
+            <img
+              data-logo-img
+              src="./Do_it_期末網站素材包/01_品牌素材/do-it-logo-new.png"
+              alt="Do it 新版品牌標誌：橄欖綠手形與向上生長的植物枝葉"
+              class="w-48 sm:w-56 h-auto object-contain mix-blend-multiply"
+            />
+          </div>
+          <div class="md:col-span-8 space-y-4">
+            <h2 class="font-serif text-[24px] sm:text-[28px] font-medium text-ink">品牌識別</h2>
+            <p class="text-[15px] leading-[1.85] text-ink-muted max-w-[34em]">
+              以伸展的雙手與向上攀升的草本枝葉構成「Do it」原始標誌，傳達親手實作與自然植感的核心精神。視覺色彩由橄欖葉綠、奶油米白與溫潤木質色組成，避免過度張揚的亮色裝飾。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         頁面 3：手作課程 DIY CLASS（三大類完全獨立分區・2 / 2 / 3 滿排）
+         =================================================================== -->
+    <section id="page-diy-class" class="page-view">
+
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pt-14 pb-8 md:pt-20 md:pb-10">
+        <div class="max-w-2xl space-y-4">
+          <h1 class="font-serif text-[34px] sm:text-[42px] font-medium leading-[1.28] text-ink">
+            DIY 手作課程
+          </h1>
+          <p class="text-[16px] leading-[1.85] text-ink-muted">
+            三大系列各自獨立成區，共七項體驗課程。點選任一課程即可展開詳細說明與 LINE 洽詢入口。
+          </p>
+          <p class="text-[12px] text-ink-muted/90">
+            提示：部分課程圖為 AI 情境示意，瓶身英文標籤細節將於正式實拍後替換。
+          </p>
+        </div>
+
+        <!-- 底線式三大系列快速篩選列 -->
+        <div class="mt-10 border-b border-rule flex flex-wrap gap-x-8 gap-y-2" role="tablist" aria-label="課程系列切換">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" onclick="filterCourseBands('all')" class="tab-underline is-active text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            全部系列（7）
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="bath" onclick="filterCourseBands('bath')" class="tab-underline text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            沐浴淨化時光（2）
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="relax" onclick="filterCourseBands('relax')" class="tab-underline text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            感官舒壓儀式（2）
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="care" onclick="filterCourseBands('care')" class="tab-underline text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            隨身守護小物（3）
+          </button>
+        </div>
+      </div>
+
+      <!-- 獨立三大系列容器（由 JavaScript 依正確 2/2/3 分類動態渲染） -->
+      <div id="course-bands-container"></div>
+
+    </section>
+
+    <!-- ===================================================================
+         頁面 4：香氣互動 FUN（預留模組架構＋實拍植物圖鑑預覽）
+         =================================================================== -->
+    <section id="page-fun" class="page-view">
+
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pt-14 pb-8 md:pt-20 md:pb-10">
+        <div class="max-w-2xl space-y-4">
+          <h1 class="font-serif text-[34px] sm:text-[42px] font-medium leading-[1.28] text-ink">
+            香氣互動
+          </h1>
+          <p class="text-[16px] leading-[1.85] text-ink-muted">
+            透過情境測驗與植物知識問答，在開始動手之前先認識自己的氣味偏好。
+          </p>
+        </div>
+
+        <div class="mt-10 border-b border-rule flex gap-8" role="tablist" aria-label="互動單元切換">
+          <button type="button" role="tab" aria-selected="true" id="fun-tab-quiz" onclick="switchFunTab('quiz')" class="tab-underline is-active text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            專屬香氣測驗
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="fun-tab-school" onclick="switchFunTab('school')" class="tab-underline text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+            植物小學堂
+          </button>
+        </div>
+      </div>
+
+      <!-- 單元 A：專屬香氣測驗（5 題・6 種香氣・15 種雙重組合） -->
+      <div id="fun-panel-quiz" class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-14 md:py-20">
+        <div id="quiz-mount"></div>
+      </div>
+
+      <!-- 單元 B：植物小學堂（10 種植物圖鑑＋20 題隨機抽 5 題） -->
+      <div id="fun-panel-school" class="hidden max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-14 md:py-20 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-rule">
+          <div class="space-y-3">
+            <h2 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">植物小學堂</h2>
+            <p class="text-[14px] sm:text-[15px] text-ink-muted max-w-[34em]">
+              收錄十種常見香草與植物，可透過二十題題庫每次隨機挑戰五題，或直接瀏覽植物圖鑑。
+            </p>
+          </div>
+          <div class="flex items-center gap-6 shrink-0" role="tablist" aria-label="植物小學堂模式">
+            <button type="button" role="tab" aria-selected="true" id="school-mode-challenge" onclick="switchSchoolMode('challenge')" class="tab-underline is-active text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+              隨機五題挑戰
+            </button>
+            <button type="button" role="tab" aria-selected="false" id="school-mode-atlas" onclick="switchSchoolMode('atlas')" class="tab-underline text-[14px] tracking-[0.06em] text-ink-muted hover:text-ink">
+              十種植物圖鑑
+            </button>
+          </div>
+        </div>
+
+        <div id="school-mount"></div>
+
+        <p class="text-[12px] leading-[1.7] text-ink-muted pt-6 border-t border-rule">
+          提醒：植物小學堂僅作植物辨識與日常香氛知識參考，植物或精油資訊請以可靠資料核對，不描述為可治療或預防疾病。
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         頁面 5：聯絡我們 CONTACT
+         =================================================================== -->
+    <section id="page-contact" class="page-view">
+
+      <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pt-14 pb-16 md:pt-20 md:pb-24 border-b border-rule">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <div class="lg:col-span-6 space-y-5">
+            <h1 class="font-serif text-[34px] sm:text-[42px] font-medium leading-[1.28] text-ink">
+              聯絡我們
+            </h1>
+            <p class="text-[15px] sm:text-[16px] leading-[1.85] text-ink-muted max-w-[30em]">
+              對任一課程有興趣，或想確認開課時間與內容細節，歡迎直接透過 LINE 與我們聯繫，由專人一對一回覆。
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-linen border border-rule p-8 sm:p-10 rounded-[2px] space-y-5">
+            <h2 class="font-serif text-[22px] font-medium text-ink">LINE 線上課程詢問</h2>
+            <p class="text-[14px] sm:text-[15px] leading-[1.8] text-ink-muted">
+              本網站專注於品牌與課程展示，不提供線上購物車或付款功能。私訊時可直接告知想了解的課程名稱。
+            </p>
+            <div class="pt-2">
+              <a
+                href="https://line.me/ti/p/pgmFMiS6_h"
+                data-line-link
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+              >
+                <span>加入LINE好友／立即詢問</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 常見問題 FAQ（純細線手風琴） -->
+      <div class="max-w-4xl mx-auto px-6 md:px-10 py-16 md:py-24">
+        <h2 class="font-serif text-[26px] sm:text-[30px] font-medium text-ink mb-10">常見問題</h2>
+
+        <div class="border-t border-rule divide-y divide-rule">
+          <div class="faq-item">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              aria-expanded="false"
+              class="w-full py-5 text-left flex items-center justify-between gap-6 text-[16px] font-medium text-ink hover:text-olive transition-colors"
+            >
+              <span>沒有手作經驗也可以參加課程嗎？</span>
+              <span class="faq-icon text-olive text-[22px] font-light leading-none shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" data-open="false">
+              <div class="faq-body-inner">
+                <p class="pb-6 text-[15px] leading-[1.85] text-ink-muted max-w-[38em]">
+                  可以。Do it 的七門課程皆以零基礎友善為出發點，從認識材料到步驟實作都會逐步引導，初次接觸也能自在完成。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              aria-expanded="false"
+              class="w-full py-5 text-left flex items-center justify-between gap-6 text-[16px] font-medium text-ink hover:text-olive transition-colors"
+            >
+              <span>如何詢問開課時間、費用與成品規格？</span>
+              <span class="faq-icon text-olive text-[22px] font-light leading-none shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" data-open="false">
+              <div class="faq-body-inner">
+                <p class="pb-6 text-[15px] leading-[1.85] text-ink-muted max-w-[38em]">
+                  點擊頁面上的「LINE課程詢問」或課程詳情內的洽詢按鈕，私訊想了解的課程名稱即可獲得最新說明。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              onclick="toggleFaq(this)"
+              aria-expanded="false"
+              class="w-full py-5 text-left flex items-center justify-between gap-6 text-[16px] font-medium text-ink hover:text-olive transition-colors"
+            >
+              <span>網站上有提供購物車或線上結帳嗎？</span>
+              <span class="faq-icon text-olive text-[22px] font-light leading-none shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-body" data-open="false">
+              <div class="faq-body-inner">
+                <p class="pb-6 text-[15px] leading-[1.85] text-ink-muted max-w-[38em]">
+                  沒有。本網站只用於品牌展示、課程瀏覽與香氛互動，所有諮詢與後續安排均透過 LINE 進行一對一溝通。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       全站頁尾（完整直式 Do it 原始 Logo 於此舒展呈現）
+       ===================================================================== -->
+  <footer class="bg-linen border-t border-rule text-ink">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-rule">
+
+        <div class="md:col-span-5 space-y-5">
+          <img
+            data-logo-img
+            src="./Do_it_期末網站素材包/01_品牌素材/do-it-logo-new.png"
+            alt="Do it 品牌標誌"
+            class="w-32 sm:w-36 h-auto object-contain mix-blend-multiply"
+          />
+          <p class="text-[14px] leading-[1.8] text-ink-muted max-w-xs">
+            DIY 香氛・手作生活教學。親手創作，讓植物香氣自然融入每一天。
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-4">
+          <h3 class="text-[13px] tracking-[0.1em] font-medium text-ink">頁面導覽</h3>
+          <ul class="space-y-2.5 text-[14px] text-ink-muted">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-olive transition-colors">首頁</button></li>
+            <li><button type="button" onclick="navigateTo('about')" class="hover:text-olive transition-colors">品牌故事</button></li>
+            <li><button type="button" onclick="navigateTo('diy-class', 'all')" class="hover:text-olive transition-colors">手作課程</button></li>
+            <li><button type="button" onclick="navigateTo('fun', 'quiz')" class="hover:text-olive transition-colors">香氣互動</button></li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-olive transition-colors">聯絡我們</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-4">
+          <h3 class="text-[13px] tracking-[0.1em] font-medium text-ink">課程三大系列</h3>
+          <ul class="space-y-2.5 text-[14px] text-ink-muted">
+            <li><button type="button" onclick="navigateTo('diy-class', 'bath')" class="hover:text-olive transition-colors">沐浴淨化時光（2）</button></li>
+            <li><button type="button" onclick="navigateTo('diy-class', 'relax')" class="hover:text-olive transition-colors">感官舒壓儀式（2）</button></li>
+            <li><button type="button" onclick="navigateTo('diy-class', 'care')" class="hover:text-olive transition-colors">隨身守護小物（3）</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 space-y-4">
+          <h3 class="text-[13px] tracking-[0.1em] font-medium text-ink">課程諮詢</h3>
+          <a
+            href="https://line.me/ti/p/pgmFMiS6_h"
+            data-line-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="editorial-link text-[14px] text-olive font-medium"
+          >
+            LINE課程詢問
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-ink-muted">
+        <p>© Do it｜DIY 香氛・手作生活教學</p>
+        <p>大學期末專題展示網站</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       右側滑出課程詳情抽屜（取代生硬置中彈窗）
+       ===================================================================== -->
+  <div
+    id="course-drawer"
+    class="fixed inset-0 z-50 flex justify-end"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <div
+      id="course-drawer-backdrop"
+      onclick="closeCourseDrawer()"
+      class="absolute inset-0 bg-ink/40"
+    ></div>
+
+    <div
+      id="course-drawer-panel"
+      class="relative w-full max-w-xl bg-paper h-full overflow-y-auto flex flex-col shadow-2xl border-l border-rule"
+    >
+      <div class="sticky top-0 z-10 bg-paper/95 backdrop-blur-sm border-b border-rule px-6 sm:px-8 h-16 flex items-center justify-between">
+        <span id="drawer-category" class="text-[13px] tracking-[0.06em] text-wood-ink">系列名稱</span>
+        <button
+          type="button"
+          onclick="closeCourseDrawer()"
+          aria-label="關閉課程詳情"
+          class="p-2 -mr-2 text-ink hover:text-olive transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 p-6 sm:p-8 space-y-7">
+        <div class="photo-frame aspect-[3/2] w-full rounded-[2px]">
+          <img id="drawer-image" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="space-y-4">
+          <h3 id="drawer-title" class="font-serif text-[28px] sm:text-[32px] font-medium text-ink leading-tight">
+            課程名稱
+          </h3>
+          <p id="drawer-desc" class="text-[15px] leading-[1.9] text-ink-muted">
+            課程介紹
+          </p>
+        </div>
+
+        <!-- 正式課程規格（僅呈現已確認之課程時間與成品數量） -->
+        <dl id="drawer-course-specs" class="border-t border-rule divide-y divide-rule text-[14px]">
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-ink-muted shrink-0">課程時間</dt>
+            <dd id="drawer-course-duration" class="text-ink font-medium text-right"></dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-ink-muted shrink-0">成品數量</dt>
+            <dd id="drawer-course-quantity" class="text-ink font-medium text-right"></dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-4">
+            <dt class="text-ink-muted shrink-0">開課日期與費用</dt>
+            <dd class="text-ink-muted text-right">歡迎透過 LINE 洽詢</dd>
+          </div>
+        </dl>
+
+        <!-- 植物圖鑑詳情欄位（僅在開啟植物詳情時顯示） -->
+        <dl id="drawer-plant-specs" class="hidden border-t border-rule divide-y divide-rule text-[14px]">
+          <div class="py-3.5 flex justify-between gap-6">
+            <dt class="text-ink-muted shrink-0">氣味印象</dt>
+            <dd id="drawer-plant-scent" class="text-ink text-right"></dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-6">
+            <dt class="text-ink-muted shrink-0">常見日常用途</dt>
+            <dd id="drawer-plant-usage" class="text-ink text-right"></dd>
+          </div>
+          <div class="py-3.5 flex justify-between gap-6">
+            <dt class="text-ink-muted shrink-0">Do it 相關課程</dt>
+            <dd id="drawer-plant-course" class="text-right"></dd>
+          </div>
+        </dl>
+
+        <div id="drawer-actions" class="pt-3 flex flex-col sm:flex-row gap-3">
+          <a
+            id="drawer-line-cta"
+            href="https://line.me/ti/p/pgmFMiS6_h"
+            data-line-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-3.5 px-6 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium text-center rounded-[2px] transition-colors"
+          >
+            LINE課程詢問
+          </a>
+          <button
+            type="button"
+            onclick="closeCourseDrawer()"
+            class="py-3.5 px-6 border border-rule hover:border-ink text-ink text-[14px] tracking-[0.06em] rounded-[2px] transition-colors"
+          >
+            返回瀏覽
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       全站設定與互動邏輯
+       ===================================================================== -->
+  <script>
+    const SITE_CONFIG = {
+      lineUrl: "https://line.me/ti/p/pgmFMiS6_h",
+      logoUrl: "./Do_it_期末網站素材包/01_品牌素材/do-it-logo-new.png",
+      heroImageUrl: "./Do_it_期末網站素材包/02_首頁與分類視覺/home-main-visual.png",
+    };
+
+    /**
+     * 三大獨立課程系列（正式課程設定：2 / 2 / 3）
+     * 嚴格依正式課程名稱、時間與成品數量，不自行增加價格、日期或未確認材料資訊。
+     */
+    const COURSE_GROUPS = [
+      {
+        id: "bath",
+        name: "沐浴淨化時光",
+        subtitle: "為每日早晚的清潔時刻，留一段柔和植物氣息與潔淨儀式。",
+        surface: "bg-paper",
+        columnsClass: "grid-cols-1 md:grid-cols-2",
+        courses: [
+          {
+            id: "herbal-shampoo-bar",
+            title: "純草本精油洗髮餅",
+            duration: "90分鐘",
+            quantity: "2顆，每顆約60g。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-shampoo-bar.png",
+            summary: "親手體驗固態洗髮餅製作流程，為日常洗沐增添清爽植感香氣。",
+            description: "「純草本精油洗髮餅」課程時間為 90 分鐘，完成 2 顆、每顆約 60g 的固態洗髮餅，讓每天的洗髮時刻多一份親手製作的踏實感。",
+          },
+          {
+            id: "facial-cleansing-mousse",
+            title: "植萃胺基酸潔顏慕斯",
+            duration: "60分鐘",
+            quantity: "1瓶100ml。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-facial-mousse.png",
+            summary: "親手調製質地細緻的日常潔顏慕斯，感受溫和的洗臉儀式感。",
+            description: "「植萃胺基酸潔顏慕斯」課程時間為 60 分鐘，完成 1 瓶 100ml 的潔顏慕斯，聚焦於每日早晚的清潔場景，讓洗臉步驟更顯細膩。",
+          },
+        ],
+      },
+      {
+        id: "relax",
+        name: "感官舒壓儀式",
+        subtitle: "在居家書桌、衣櫃與睡前休憩時刻，用柔和香氣放慢生活節奏。",
+        surface: "bg-linen border-y border-rule",
+        columnsClass: "grid-cols-1 md:grid-cols-2",
+        courses: [
+          {
+            id: "botanical-sachet",
+            title: "天然乾燥植物香氛袋",
+            duration: "60分鐘",
+            quantity: "2入棉麻香氛袋。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-herbal-sachet.png",
+            summary: "製作可置於衣櫃、書桌或床邊的棉麻香氛袋，保留柔和植物氣息。",
+            description: "「天然乾燥植物香氛袋」課程時間為 60 分鐘，完成 2 入棉麻香氛袋，結合花草視覺美感與嗅覺調香體驗，為個人空間維持柔和氛圍。",
+          },
+          {
+            id: "massage-lotion",
+            title: "絲滑植萃身體按摩乳液",
+            duration: "90分鐘",
+            quantity: "1瓶100ml。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-massage-lotion.png",
+            summary: "體驗身體按摩乳液製作，打造專屬於夜晚休憩時刻的柔和氣息。",
+            description: "「絲滑植萃身體按摩乳液」課程時間為 90 分鐘，完成 1 瓶 100ml 的身體按摩乳液，適合在忙碌一天後享受片刻安靜與放鬆。",
+          },
+        ],
+      },
+      {
+        id: "care",
+        name: "隨身守護小物",
+        subtitle: "輕巧好放進隨身包的三款植感小物，陪伴通勤、旅行與日常外出。",
+        surface: "bg-paper",
+        columnsClass: "grid-cols-1 md:grid-cols-3",
+        courses: [
+          {
+            id: "scented-lip-balm",
+            title: "潤澤蜂蜜香氛護唇膏",
+            duration: "60分鐘",
+            quantity: "2支管裝護唇膏。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-lip-balm.png",
+            summary: "輕巧實用的入門手作，親手完成兩支管裝護唇膏。",
+            description: "「潤澤蜂蜜香氛護唇膏」課程時間為 60 分鐘，完成 2 支管裝護唇膏，適合初次體驗者，無論自用或作為心意小禮都合適。",
+          },
+          {
+            id: "natural-purple-balm",
+            title: "古法浸泡天然紫草膏",
+            duration: "75分鐘",
+            quantity: "2盒，每盒15g鋁盒裝。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-purple-balm.png",
+            summary: "體驗傳統紫草膏手作流程，親手裝填兩盒輕巧鋁盒隨身膏。",
+            description: "「古法浸泡天然紫草膏」課程時間為 75 分鐘，完成 2 盒、每盒 15g 鋁盒裝紫草膏，輕巧好收納於日常隨身包中。",
+          },
+          {
+            id: "mugwort-mint-balm",
+            title: "清涼草本艾草薄荷膏",
+            duration: "75分鐘",
+            quantity: "2盒，每盒15g鋁盒裝。",
+            imageUrl: "./Do_it_期末網站素材包/03_七項課程圖片/course-mugwort-mint-balm.png",
+            summary: "結合草本氣息與清新薄荷調性，完成兩盒鋁盒裝隨身膏。",
+            description: "「清涼草本艾草薄荷膏」課程時間為 75 分鐘，完成 2 盒、每盒 15g 鋁盒裝艾草薄荷膏，以清新草本調性陪伴你的外出日常。",
+          },
+        ],
+      },
+    ];
+
+    let lastFocusedElement = null;
+
+    function initSite() {
+      document.querySelectorAll("[data-line-link]").forEach(el => {
+        el.href = SITE_CONFIG.lineUrl;
+      });
+      document.querySelectorAll("[data-logo-img]").forEach(el => {
+        el.src = SITE_CONFIG.logoUrl;
+      });
+      document.querySelectorAll("[data-hero-img]").forEach(el => {
+        el.src = SITE_CONFIG.heroImageUrl;
+      });
+
+      renderCourseBands("all");
+      renderQuizIntro();
+      renderSchoolChallengeIntro();
+    }
+
+    function navigateTo(pageId, option = null) {
+      document.querySelectorAll(".page-view").forEach(sec => sec.classList.remove("is-active"));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.add("is-active");
+
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        const active = btn.dataset.nav === pageId;
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("text-olive", active);
+        btn.classList.toggle("font-medium", active);
+        btn.classList.toggle("text-ink-muted", !active);
+      });
+
+      document.querySelectorAll("[data-mobile-nav]").forEach(btn => {
+        const active = btn.dataset.mobileNav === pageId;
+        btn.classList.toggle("text-olive", active);
+        btn.classList.toggle("font-medium", active);
+        btn.classList.toggle("text-ink-muted", !active);
+      });
+
+      if (pageId === "diy-class") {
+        filterCourseBands(option || "all");
+      }
+
+      if (pageId === "fun" && option) {
+        switchFunTab(option);
+      }
+
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconClose = document.getElementById("icon-close");
+      const open = menu.classList.contains("hidden");
+
+      menu.classList.toggle("hidden", !open);
+      toggle.setAttribute("aria-expanded", String(open));
+      iconMenu.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const toggle = document.getElementById("mobile-menu-toggle");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconClose = document.getElementById("icon-close");
+      if (!menu.classList.contains("hidden")) {
+        menu.classList.add("hidden");
+        toggle.setAttribute("aria-expanded", "false");
+        iconMenu.classList.remove("hidden");
+        iconClose.classList.add("hidden");
+      }
+    }
+
+    function renderCourseBands(activeFilter) {
+      const container = document.getElementById("course-bands-container");
+      if (!container) return;
+
+      const groupsToRender = activeFilter === "all"
+        ? COURSE_GROUPS
+        : COURSE_GROUPS.filter(g => g.id === activeFilter);
+
+      container.innerHTML = groupsToRender.map(group => {
+        const cards = group.courses.map(course => `
+          <article class="group flex flex-col">
+            <button
+              type="button"
+              onclick="openCourseDrawer('${course.id}', this)"
+              class="block w-full text-left photo-frame aspect-[3/2] rounded-[2px]"
+              aria-label="查看「${course.title}」課程介紹"
+            >
+              <img
+                src="${course.imageUrl}"
+                alt="${course.title}手作作品情境照"
+                class="w-full h-full object-cover object-center"
+                loading="lazy"
+              />
+            </button>
+
+            <div class="pt-5 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2.5">
+                <h3 class="font-serif text-[22px] font-medium text-ink">
+                  <button
+                    type="button"
+                    onclick="openCourseDrawer('${course.id}', this)"
+                    class="text-left hover:text-olive transition-colors"
+                  >
+                    ${course.title}
+                  </button>
+                </h3>
+                <p class="text-[13px] tracking-[0.03em] text-wood-ink">
+                  ${course.duration}｜${course.quantity}
+                </p>
+                <p class="text-[14px] sm:text-[15px] leading-[1.8] text-ink-muted">
+                  ${course.summary}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-rule/80 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onclick="openCourseDrawer('${course.id}', this)"
+                  class="editorial-link text-[13px] tracking-[0.06em] text-ink"
+                >
+                  課程詳情
+                </button>
+                <a
+                  href="${SITE_CONFIG.lineUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[13px] tracking-[0.06em] text-olive hover:text-olive-dark font-medium transition-colors"
+                >
+                  LINE課程詢問
+                </a>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        return `
+          <section id="band-${group.id}" class="${group.surface}">
+            <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 py-16 md:py-24">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
+                <div class="space-y-2">
+                  <h2 class="font-serif text-[26px] sm:text-[32px] font-medium text-ink">${group.name}</h2>
+                  <p class="text-[15px] text-ink-muted max-w-[34em]">${group.subtitle}</p>
+                </div>
+                <span class="text-[13px] tracking-[0.06em] text-wood-ink shrink-0">共 ${group.courses.length} 項課程</span>
+              </div>
+
+              <div class="grid ${group.columnsClass} gap-x-8 lg:gap-x-10 gap-y-12">
+                ${cards}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function filterCourseBands(filterId) {
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        const active = btn.dataset.filter === filterId;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      renderCourseBands(filterId);
+    }
+
+    function findCourseById(courseId) {
+      for (const group of COURSE_GROUPS) {
+        const course = group.courses.find(c => c.id === courseId);
+        if (course) return { groupName: group.name, course };
+      }
+      return null;
+    }
+
+    function openCourseDrawer(courseId, triggerEl) {
+      const found = findCourseById(courseId);
+      if (!found) return;
+
+      lastFocusedElement = triggerEl || document.activeElement;
+      document.getElementById("drawer-category").textContent = found.groupName;
+      document.getElementById("drawer-title").textContent = found.course.title;
+      document.getElementById("drawer-desc").textContent = found.course.description;
+
+      const img = document.getElementById("drawer-image");
+      img.src = found.course.imageUrl;
+      img.alt = `${found.course.title}手作作品情境照`;
+
+      document.getElementById("drawer-course-specs").classList.remove("hidden");
+      document.getElementById("drawer-plant-specs").classList.add("hidden");
+      document.getElementById("drawer-course-duration").textContent = found.course.duration;
+      document.getElementById("drawer-course-quantity").textContent = found.course.quantity;
+      const cta = document.getElementById("drawer-line-cta");
+      cta.textContent = "LINE課程詢問";
+      cta.href = SITE_CONFIG.lineUrl;
+
+      const drawer = document.getElementById("course-drawer");
+      drawer.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+
+      const closeBtn = drawer.querySelector("button[aria-label='關閉課程詳情']");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function openPlantDrawer(plantId, triggerEl) {
+      const plant = PLANTS_DATA.find(p => p.id === plantId);
+      if (!plant) return;
+      const related = findCourseById(plant.courseId);
+
+      lastFocusedElement = triggerEl || document.activeElement;
+      document.getElementById("drawer-category").textContent = `植物圖鑑・${plant.en}`;
+      document.getElementById("drawer-title").textContent = plant.name;
+      document.getElementById("drawer-desc").textContent = plant.description;
+
+      const img = document.getElementById("drawer-image");
+      img.src = plant.imageUrl;
+      img.alt = `${plant.name}（${plant.en}）植物素材圖`;
+
+      document.getElementById("drawer-course-specs").classList.add("hidden");
+      document.getElementById("drawer-plant-specs").classList.remove("hidden");
+      document.getElementById("drawer-plant-scent").textContent = plant.scent;
+      document.getElementById("drawer-plant-usage").textContent = plant.usage;
+
+      const courseCell = document.getElementById("drawer-plant-course");
+      if (related) {
+        courseCell.innerHTML = `<button type="button" onclick="openCourseDrawer('${related.course.id}')" class="editorial-link text-olive font-medium">${related.course.title}</button>`;
+      } else {
+        courseCell.textContent = "可搭配香氛手作自由運用";
+      }
+
+      const cta = document.getElementById("drawer-line-cta");
+      cta.textContent = "LINE課程詢問";
+      cta.href = SITE_CONFIG.lineUrl;
+
+      const drawer = document.getElementById("course-drawer");
+      drawer.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+
+      const closeBtn = drawer.querySelector("button[aria-label='關閉課程詳情']");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCourseDrawer() {
+      const drawer = document.getElementById("course-drawer");
+      if (!drawer.classList.contains("is-open")) return;
+      drawer.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function switchFunTab(tabName) {
+      const quizBtn = document.getElementById("fun-tab-quiz");
+      const schoolBtn = document.getElementById("fun-tab-school");
+      const quizPanel = document.getElementById("fun-panel-quiz");
+      const schoolPanel = document.getElementById("fun-panel-school");
+      const isQuiz = tabName === "quiz";
+
+      quizBtn.classList.toggle("is-active", isQuiz);
+      quizBtn.setAttribute("aria-selected", String(isQuiz));
+      schoolBtn.classList.toggle("is-active", !isQuiz);
+      schoolBtn.setAttribute("aria-selected", String(!isQuiz));
+      quizPanel.classList.toggle("hidden", !isQuiz);
+      schoolPanel.classList.toggle("hidden", isQuiz);
+    }
+
+    function toggleFaq(buttonEl) {
+      const item = buttonEl.closest(".faq-item");
+      const body = item.querySelector(".faq-body");
+      const icon = buttonEl.querySelector(".faq-icon");
+      const open = buttonEl.getAttribute("aria-expanded") !== "true";
+
+      buttonEl.setAttribute("aria-expanded", String(open));
+      body.setAttribute("data-open", String(open));
+      icon.textContent = open ? "−" : "+";
+    }
+
+    /* ===================================================================
+       FUN 互動 1：專屬香氣測驗（5 題・6 種香氣・15 種雙重組合）
+       =================================================================== */
+    const SCENT_PROFILES = {
+      mint: { name: "清新薄荷", en: "Mint", image: "./Do_it_植物小學堂圖片素材/plant-mint.png" },
+      lavender: { name: "柔潤薰衣草", en: "Lavender", image: "./Do_it_植物小學堂圖片素材/plant-lavender.png" },
+      citrus: { name: "陽光甜橙", en: "Sweet Orange", image: "./Do_it_植物小學堂圖片素材/plant-sweet-orange.png" },
+      wood: { name: "沉靜迷迭香", en: "Rosemary", image: "./Do_it_植物小學堂圖片素材/plant-rosemary.png" },
+      floral: { name: "柔美花韻", en: "Rose & Chamomile", image: "./Do_it_植物小學堂圖片素材/plant-chamomile.png" },
+      herbal: { name: "純淨茶樹尤加利", en: "Tea Tree & Eucalyptus", image: "./Do_it_植物小學堂圖片素材/plant-eucalyptus.png" },
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: "如果今天突然多出一個沒有行程的午後，你最想怎麼度過？",
+        options: [
+          { label: "拉開窗簾泡杯熱茶，安靜看書或寫筆記", weights: { lavender: 2, wood: 1 } },
+          { label: "出門散步曬太陽，買一杯清爽的果茶", weights: { citrus: 2, mint: 1 } },
+          { label: "整理桌面、洗完頭髮，換上乾淨居家服", weights: { herbal: 2, mint: 1 } },
+          { label: "慢慢挑一束花，替房間補一點溫柔氛圍", weights: { floral: 2, lavender: 1 } },
+        ],
+      },
+      {
+        prompt: "走進一間讓你感到自在的小店，第一眼最先吸引你的是？",
+        options: [
+          { label: "清爽微涼的空氣與明亮乾淨的木質長桌", weights: { mint: 2, herbal: 1 } },
+          { label: "溫暖的橘黃光線與擺滿玻璃瓶的工作台", weights: { citrus: 2, floral: 1 } },
+          { label: "成束倒掛的迷迭香、乾燥葉材與紙本筆記", weights: { wood: 2, herbal: 1 } },
+          { label: "亞麻布簾、柔和花束與放得很輕的音樂", weights: { lavender: 2, floral: 1 } },
+        ],
+      },
+      {
+        prompt: "當你結束忙碌的一天回到家，最期待哪一種感官陪伴？",
+        options: [
+          { label: "像深呼吸一口清晨冷空氣般的清爽感", weights: { mint: 2, citrus: 1 } },
+          { label: "溫熱柔和、能讓步調自然慢下來的氣息", weights: { lavender: 2, floral: 1 } },
+          { label: "俐落乾淨、讓人感覺煥然一新的草本香", weights: { herbal: 2, wood: 1 } },
+          { label: "帶一點明亮果皮香，替晚上留下輕鬆收尾", weights: { citrus: 2, lavender: 1 } },
+        ],
+      },
+      {
+        prompt: "如果親手做一件小物送給自己，你最常會把它放在哪裡？",
+        options: [
+          { label: "浴室層架上，陪我開啟早晚的清潔時刻", weights: { herbal: 2, mint: 1 } },
+          { label: "隨身包或口袋裡，通勤外出時隨時拿出來", weights: { mint: 2, citrus: 1 } },
+          { label: "書桌邊或筆電旁，工作閱讀時聞得到", weights: { wood: 2, herbal: 1 } },
+          { label: "衣櫃或枕頭旁邊，打開就有熟悉柔和氣息", weights: { floral: 2, lavender: 1 } },
+        ],
+      },
+      {
+        prompt: "以下哪一組關鍵字最貼近你喜歡的香氣個性？",
+        options: [
+          { label: "輕盈、微涼、俐落不厚重", weights: { mint: 2, herbal: 1 } },
+          { label: "明亮、圓潤、像剛剝開的果皮", weights: { citrus: 2, floral: 1 } },
+          { label: "沉穩、有層次、帶一點木質草葉", weights: { wood: 2, lavender: 1 } },
+          { label: "細膩、溫柔、帶一點安靜花朵氣息", weights: { floral: 2, wood: 1 } },
+        ],
+      },
+    ];
+
+    const SCENT_COMBOS = {
+      "citrus+floral": {
+        title: "明亮花果日常",
+        desc: "你喜歡既有陽光甜橙的輕快感，也保留柔和花朵的細膩溫度。這組香氣放在隨身小物或日常保養裡，很適合替平凡片刻增添一點愉悅。",
+        courseId: "scented-lip-balm",
+      },
+      "citrus+herbal": {
+        title: "晨間淨爽氣息",
+        desc: "果皮的明亮感搭上潔淨草本調性，聞起來清爽不黏膩。很適合用在每日清潔與隨身小物，讓日常節奏保持輕盈俐落。",
+        courseId: "facial-cleansing-mousse",
+      },
+      "citrus+lavender": {
+        title: "柔暖午後陽光",
+        desc: "甜橙的圓潤中和了薰衣草的沉靜，既放鬆又不顯得過於安靜。適合在傍晚回家後慢慢切換成休憩模式。",
+        courseId: "massage-lotion",
+      },
+      "citrus+mint": {
+        title: "輕快微涼能量",
+        desc: "像一杯剛加入薄荷葉的橘子氣泡飲，爽朗又有精神。最適合放進隨身包，陪你度過通勤或午後需要切換思緒的時刻。",
+        courseId: "mugwort-mint-balm",
+      },
+      "citrus+wood": {
+        title: "溫潤木果平衡",
+        desc: "明亮果香搭配沉穩的迷迭香草木調，清爽中帶著踏實層次。無論是居家書桌或洗沐時刻都很耐聞。",
+        courseId: "herbal-shampoo-bar",
+      },
+      "floral+herbal": {
+        title: "花園裡的乾淨微風",
+        desc: "柔美花韻遇上純淨葉片氣息，既溫柔又保有俐落邊界。非常適合做成天然乾燥植物香氛袋或溫和的日常潔顏小物。",
+        courseId: "botanical-sachet",
+      },
+      "floral+lavender": {
+        title: "安靜柔軟的夜間香調",
+        desc: "你偏好溫潤包覆、節奏緩慢的氣味氛圍。將柔和花草融入天然乾燥植物香氛袋或絲滑植萃身體按摩乳液中，特別契合你的生活節奏。",
+        courseId: "botanical-sachet",
+      },
+      "floral+mint": {
+        title: "清新花瓣透光感",
+        desc: "甜美的花韻被微涼薄荷輕輕提起，聞起來格外透亮不膩口。適合日常外出或需要轉換心情時隨身帶著。",
+        courseId: "scented-lip-balm",
+      },
+      "floral+wood": {
+        title: "乾燥花束與木質長桌",
+        desc: "有如走進擺滿木盤與乾燥花草的手作室，兼具溫柔與沉著質感。很適合作為居家空間香氣與慢步調生活陪伴。",
+        courseId: "massage-lotion",
+      },
+      "herbal+lavender": {
+        title: "純淨舒緩草本調",
+        desc: "乾淨俐落的葉片氣息搭配柔和花穗，在清爽與放鬆之間取得剛好平衡。從洗沐到隨身保養都很百搭。",
+        courseId: "natural-purple-balm",
+      },
+      "herbal+mint": {
+        title: "山野晨露的清爽感",
+        desc: "最純粹的草本清涼組合，直覺、乾淨、沒有多餘負擔。非常適合放進純草本精油洗髮餅或清涼草本艾草薄荷膏裡。",
+        courseId: "mugwort-mint-balm",
+      },
+      "herbal+wood": {
+        title: "專注森林草葉香",
+        desc: "由茶樹、尤加利與迷迭香交織出的俐落木質草葉氣息，讓人感覺清晰而踏實。適合用在每日洗沐與書桌空間。",
+        courseId: "herbal-shampoo-bar",
+      },
+      "lavender+mint": {
+        title: "微涼寧靜呼吸",
+        desc: "先聞到薄荷的輕盈涼感，尾韻慢慢轉為溫柔的薰衣草氣息。兼具清新與放慢步調的雙重魅力。",
+        courseId: "natural-purple-balm",
+      },
+      "lavender+wood": {
+        title: "沉靜書房草木調",
+        desc: "薰衣草的柔和與迷迭香的沉著非常協調，給人安穩且不張揚的陪伴感。最適合夜晚休憩與靜心手作體驗。",
+        courseId: "massage-lotion",
+      },
+      "mint+wood": {
+        title: "俐落草本工作台",
+        desc: "清爽薄荷與清晰迷迭香是耐聞的經典搭配，氣味乾淨直接，適合喜歡簡單自然風格的日常使用者。",
+        courseId: "herbal-shampoo-bar",
+      },
+    };
+
+    let quizState = {
+      started: false,
+      step: 0,
+      answers: new Array(QUIZ_QUESTIONS.length).fill(null),
+      finished: false,
+    };
+
+    function renderQuizIntro() {
+      const mount = document.getElementById("quiz-mount");
+      if (!mount) return;
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-[13px] tracking-[0.08em] text-wood-ink">5 題生活情境・6 種香氣・15 種雙重組合</p>
+            <h2 class="font-serif text-[28px] sm:text-[34px] font-medium text-ink leading-[1.35]">
+              找出適合你的雙重香氣組合
+            </h2>
+            <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[32em]">
+              回答五個日常情境問題，支援隨時回到上一題修改答案，完成後會幫你對應十五種雙重香氣組合中的其中一組，並推薦相關課程。
+            </p>
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="startQuiz()"
+                class="px-7 py-3.5 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+              >
+                開始五題測驗
+              </button>
+            </div>
+            <p class="text-[12px] text-ink-muted">本測驗僅供日常香氣偏好與趣味互動參考，非專業調香診斷。</p>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="photo-frame aspect-[4/3] rounded-[2px]">
+              <img src="./Do_it_植物小學堂圖片素材/plant-chamomile.png" alt="洋甘菊花朵與乾燥花材" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startQuiz() {
+      quizState = {
+        started: true,
+        step: 0,
+        answers: new Array(QUIZ_QUESTIONS.length).fill(null),
+        finished: false,
+      };
+      renderQuizStep();
+    }
+
+    function renderQuizStep() {
+      const mount = document.getElementById("quiz-mount");
+      if (!mount) return;
+      const q = QUIZ_QUESTIONS[quizState.step];
+      const selected = quizState.answers[quizState.step];
+      const total = QUIZ_QUESTIONS.length;
+      const progressPct = ((quizState.step + 1) / total) * 100;
+
+      const optionsHtml = q.options.map((opt, idx) => `
+        <button
+          type="button"
+          onclick="selectQuizOption(${idx})"
+          class="option-row ${selected === idx ? "is-selected" : ""} w-full px-6 py-4 text-left flex items-center justify-between gap-4"
+        >
+          <span class="text-[15px] leading-[1.6] text-ink">${opt.label}</span>
+          <span class="w-2.5 h-2.5 rounded-full border ${selected === idx ? "border-olive bg-olive" : "border-rule"} shrink-0" aria-hidden="true"></span>
+        </button>
+      `).join("");
+
+      mount.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-8">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between text-[13px] text-ink-muted">
+              <span>第 ${quizState.step + 1} / ${total} 題</span>
+              <span>${Math.round(progressPct)}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <h2 class="font-serif text-[24px] sm:text-[30px] font-medium leading-[1.45] text-ink">
+            ${q.prompt}
+          </h2>
+
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          <div class="pt-4 border-t border-rule flex items-center justify-between gap-4">
+            <button
+              type="button"
+              onclick="prevQuizQuestion()"
+              class="editorial-link text-[14px] text-ink-muted ${quizState.step === 0 ? "opacity-40 pointer-events-none" : ""}"
+            >
+              上一題
+            </button>
+            <button
+              type="button"
+              onclick="nextQuizQuestion()"
+              ${selected === null ? "disabled" : ""}
+              class="px-7 py-3 bg-olive hover:bg-olive-dark disabled:opacity-40 disabled:cursor-not-allowed text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+            >
+              ${quizState.step === total - 1 ? "查看香氣結果" : "下一題"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(idx) {
+      quizState.answers[quizState.step] = idx;
+      renderQuizStep();
+    }
+
+    function prevQuizQuestion() {
+      if (quizState.step > 0) {
+        quizState.step -= 1;
+        renderQuizStep();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.answers[quizState.step] === null) return;
+      if (quizState.step < QUIZ_QUESTIONS.length - 1) {
+        quizState.step += 1;
+        renderQuizStep();
+      } else {
+        quizState.finished = true;
+        renderQuizResult();
+      }
+    }
+
+    function renderQuizResult() {
+      const mount = document.getElementById("quiz-mount");
+      if (!mount) return;
+
+      const scores = { mint: 0, lavender: 0, citrus: 0, wood: 0, floral: 0, herbal: 0 };
+      quizState.answers.forEach((optIdx, qIdx) => {
+        if (optIdx === null) return;
+        const weights = QUIZ_QUESTIONS[qIdx].options[optIdx].weights;
+        Object.entries(weights).forEach(([k, v]) => {
+          scores[k] += v;
+        });
+      });
+
+      const order = ["mint", "lavender", "citrus", "wood", "floral", "herbal"];
+      const ranked = [...order].sort((a, b) => scores[b] - scores[a] || a.localeCompare(b));
+      const topPair = [ranked[0], ranked[1]].sort();
+      const comboKey = topPair.join("+");
+      const combo = SCENT_COMBOS[comboKey] || SCENT_COMBOS["herbal+mint"];
+      const firstScent = SCENT_PROFILES[ranked[0]];
+      const secondScent = SCENT_PROFILES[ranked[1]];
+      const rec = findCourseById(combo.courseId);
+
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <figure>
+              <div class="photo-frame aspect-[4/5] rounded-[2px]">
+                <img src="${firstScent.image}" alt="${firstScent.name}" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="mt-2.5 text-[13px] text-ink">${firstScent.name}</figcaption>
+            </figure>
+            <figure>
+              <div class="photo-frame aspect-[4/5] rounded-[2px]">
+                <img src="${secondScent.image}" alt="${secondScent.name}" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="mt-2.5 text-[13px] text-ink">${secondScent.name}</figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-[13px] tracking-[0.08em] text-wood-ink">你的雙重香氣組合・${firstScent.name} × ${secondScent.name}</p>
+            <h2 class="font-serif text-[30px] sm:text-[36px] font-medium text-ink leading-[1.3]">
+              ${combo.title}
+            </h2>
+            <p class="text-[15px] leading-[1.9] text-ink-muted max-w-[32em]">
+              ${combo.desc}
+            </p>
+
+            ${rec ? `
+              <div class="pt-5 border-t border-rule space-y-3">
+                <p class="text-[13px] text-ink-muted">推薦搭配的手作課程（${rec.groupName}）</p>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <span class="font-serif text-[22px] text-ink">${rec.course.title}</span>
+                  <button
+                    type="button"
+                    onclick="openCourseDrawer('${rec.course.id}', this)"
+                    class="editorial-link text-[14px] text-olive font-medium"
+                  >
+                    查看課程詳情
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="pt-5 border-t border-rule flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                onclick="startQuiz()"
+                class="px-6 py-3 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+              >
+                重新測驗
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('diy-class', 'all')"
+                class="editorial-link text-[14px] text-ink"
+              >
+                瀏覽全部課程
+              </button>
+            </div>
+            <p class="text-[12px] text-ink-muted">測驗結果僅供趣味生活風格參考，不具任何醫療或專業評估意義。</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ===================================================================
+       FUN 互動 2：植物小學堂（10 種植物圖鑑＋20 題題庫每次隨機 5 題）
+       =================================================================== */
+    const PLANTS_DATA = [
+      {
+        id: "mint",
+        name: "薄荷",
+        en: "Mint",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-mint.png",
+        scent: "清涼、俐落、草葉透亮",
+        usage: "常見於茶飲、空間清新調香與隨身香氛膏",
+        description: "薄荷葉面帶有細緻葉脈與鮮明綠意，搓揉後能聞到辨識度極高的清涼草本香氣，是手作入門最受歡迎的植物之一。",
+        courseId: "mugwort-mint-balm",
+      },
+      {
+        id: "rosemary",
+        name: "迷迭香",
+        en: "Rosemary",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-rosemary.png",
+        scent: "木質草葉、清晰、沉穩",
+        usage: "常見於料理香草、書桌空間擴香與洗沐調香",
+        description: "迷迭香擁有細長挺直的針狀葉片，氣味清爽卻帶著沉著木質感，無論是新鮮枝條或乾燥葉材都常被用於手作作品中。",
+        courseId: "herbal-shampoo-bar",
+      },
+      {
+        id: "lavender",
+        name: "薰衣草",
+        en: "Lavender",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-lavender.png",
+        scent: "柔和花穗、圓潤、安靜",
+        usage: "常見於乾燥花囊、衣櫃芳療包與晚間乳液調香",
+        description: "細長花莖頂端排列著成串花穗，乾燥後依然能保留溫潤柔和的花草氣息，是天然乾燥植物香氛袋與居家香氛的經典代表。",
+        courseId: "botanical-sachet",
+      },
+      {
+        id: "rose",
+        name: "玫瑰",
+        en: "Rose",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-rose.png",
+        scent: "優雅花瓣、溫柔、細膩",
+        usage: "常見於花瓣香囊、花草裝飾與日常護膚香調",
+        description: "層疊的玫瑰花瓣擁有細膩層次感與柔和花香，乾燥花苞常與薰衣草、洋甘菊搭配裝入棉麻香氛袋之中。",
+        courseId: "botanical-sachet",
+      },
+      {
+        id: "calendula",
+        name: "金盞花",
+        en: "Calendula",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-calendula.png",
+        scent: "溫潤淡雅、暖陽草本",
+        usage: "常見於乾燥花瓣裝飾、植物浸泡油素材與手工皂配料",
+        description: "金盞花以明亮的橘黃花瓣著稱，乾燥後常作為視覺配色或搭配植物油製作浸泡油，為手作增添溫暖色澤。",
+        courseId: "natural-purple-balm",
+      },
+      {
+        id: "chamomile",
+        name: "洋甘菊",
+        en: "Chamomile",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-chamomile.png",
+        scent: "柔和青甜、微帶果韻",
+        usage: "常見於花草茶、香囊搭配與輕柔居家香氛",
+        description: "白色花瓣圍繞著圓潤金黃花心，外型小巧可愛，氣味溫潤柔和，經常作為初學者認識花朵類香草的第一站。",
+        courseId: "botanical-sachet",
+      },
+      {
+        id: "mugwort",
+        name: "艾草",
+        en: "Mugwort",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-mugwort.png",
+        scent: "樸實草木、微帶溫厚青草氣",
+        usage: "常見於傳統民俗植物、香氛膏與乾燥草本袋",
+        description: "艾草是華人文化中相當熟悉的草本植物，葉背呈淡灰綠色，乾燥後擁有溫厚樸實的植物氣息。",
+        courseId: "mugwort-mint-balm",
+      },
+      {
+        id: "tea-tree",
+        name: "茶樹",
+        en: "Tea Tree",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-tea-tree.png",
+        scent: "純淨、清爽、微帶樹葉氣息",
+        usage: "常見於清潔洗沐用品、潔顏慕斯與空間噴霧調香",
+        description: "此處所指的香氛茶樹為澳洲茶樹（互葉白千層），與日常沖泡飲用的烏龍或綠茶茶樹屬於不同植物。",
+        courseId: "facial-cleansing-mousse",
+      },
+      {
+        id: "eucalyptus",
+        name: "尤加利",
+        en: "Eucalyptus",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-eucalyptus.png",
+        scent: "清透涼爽、微帶森林木葉味",
+        usage: "常見於乾燥花束、沐浴掛飾與清爽室內香氛",
+        description: "尤加利以銀灰綠色的圓潤葉片聞名，近年在花藝與居家佈置中非常常見，帶著如同雨後樹林般的透亮氣息。",
+        courseId: "herbal-shampoo-bar",
+      },
+      {
+        id: "sweet-orange",
+        name: "甜橙",
+        en: "Sweet Orange",
+        imageUrl: "./Do_it_植物小學堂圖片素材/plant-sweet-orange.png",
+        scent: "明亮果皮、圓潤香甜",
+        usage: "常見於護唇膏調香、果香乳液與明亮空間擴香",
+        description: "柑橘類香氛多取自果皮而非果肉，甜橙親切明亮的氣味容易與多數花草及木質調自然融合。",
+        courseId: "scented-lip-balm",
+      },
+    ];
+
+    const SCHOOL_QUESTIONS = [
+      { plantId: "mint", q: "下列哪一種植物最常呈現鋸齒狀翠綠葉片，並帶有鮮明清涼草本香氣？", options: ["薄荷", "薰衣草", "玫瑰", "金盞花"], answer: 0, note: "薄荷葉緣通常有細微鋸齒，搓揉後氣味清涼俐落，非常容易辨識。" },
+      { plantId: "rosemary", q: "迷迭香的葉片外型比較接近下列哪一種？", options: ["又大又圓的銀綠葉", "細長挺直的針狀葉", "成簇金黃花瓣", "層層捲曲的紅色花苞"], answer: 1, note: "迷迭香擁有堅韌的針狀葉片，常用於料理與木質草本調香。" },
+      { plantId: "lavender", q: "製作衣櫃用的「天然乾燥植物香氛袋」時，下列哪種乾燥花穗是經典常見素材？", options: ["甜橙", "茶樹", "薰衣草", "薄荷"], answer: 2, note: "薰衣草乾燥花穗能長時間維持柔和花草香氣，是香氛袋常見選擇。" },
+      { plantId: "tea-tree", q: "日常香氛中常見的「茶樹」，與泡茶用的茶葉樹是同一種植物嗎？", options: ["完全同一種", "是不同植物", "只是產地不同", "只有開花後不同"], answer: 1, note: "香氛常用的澳洲茶樹（互葉白千層）與沖泡綠茶、烏龍茶的茶樹屬於不同植物。" },
+      { plantId: "sweet-orange", q: "甜橙這類柑橘香氣，通常主要來自果實的哪個部位？", options: ["果核", "果皮", "花梗", "葉背細毛"], answer: 1, note: "柑橘類常見香氣多萃取自外層果皮，因此聞起來帶有明亮清香。" },
+      { plantId: "eucalyptus", q: "下列哪一種植物常因「銀灰綠色圓潤葉片」而廣泛出現於花藝與沐浴掛飾？", options: ["尤加利", "洋甘菊", "迷迭香", "金盞花"], answer: 0, note: "尤加利葉片色澤柔和、線條優雅，乾燥後依然具有極佳觀賞性。" },
+      { plantId: "chamomile", q: "「白色花瓣圍繞圓潤金黃花心」是哪一種小巧花草的典型外觀？", options: ["玫瑰", "薰衣草", "洋甘菊", "艾草"], answer: 2, note: "洋甘菊外觀宛如迷你雛菊，花心鼓起呈金黃色，氣味柔和。" },
+      { plantId: "calendula", q: "金盞花在手工藝與乾燥花材中，通常以哪一種色系最為鮮明？", options: ["深藍紫色", "明亮橘黃色", "純白透明", "銀灰綠色"], answer: 1, note: "金盞花瓣多呈溫暖橘黃色，常被用來搭配植物油或增添視覺層次。" },
+      { plantId: "mugwort", q: "下列哪一種植物在華人傳統生活文化中相當熟悉，葉背常呈淡灰綠色？", options: ["艾草", "玫瑰", "甜橙", "洋甘菊"], answer: 0, note: "艾草帶有溫厚樸實的青草氣息，在 Do it 中也呼應「清涼草本艾草薄荷膏」。" },
+      { plantId: "rose", q: "若想替棉麻「天然乾燥植物香氛袋」增加溫柔花瓣色彩與細膩花香，常會搭配哪種花材？", options: ["尤加利果實", "乾燥玫瑰花瓣", "迷迭香根部", "甜橙籽"], answer: 1, note: "乾燥玫瑰花瓣常與薰衣草、洋甘菊相互搭配，兼顧視覺美感與柔和香氣。" },
+      { plantId: "mint", q: "在 Do it 的七項課程中，下列哪一項最直接呼應薄荷的清爽調性？", options: ["清涼草本艾草薄荷膏", "純草本精油洗髮餅", "天然乾燥植物香氛袋", "絲滑植萃身體按摩乳液"], answer: 0, note: "清涼草本艾草薄荷膏結合草本與薄荷兩類清新氣息，適合隨身攜帶。" },
+      { plantId: "rosemary", q: "迷迭香的香氣調性，一般會歸類在下列哪一種風格？", options: ["濃郁果醬調", "清爽木質草本調", "海洋鹹味調", "奶香甜點調"], answer: 1, note: "迷迭香聞起來乾淨挺拔，帶有一點木質與草葉的沉穩感。" },
+      { plantId: "eucalyptus", q: "尤加利的氣味印象通常與下列哪種情境最接近？", options: ["剛出爐的餅乾", "雨後透亮的樹林葉片", "成熟熱帶水果", "烤焦的焦糖"], answer: 1, note: "尤加利帶有清新透涼的葉片氣息，常給人乾淨俐落的空間感。" },
+      { plantId: "sweet-orange", q: "當初學者體驗「潤澤蜂蜜香氛護唇膏」時，若想讓氣味明亮親切，哪種水果調最常被挑選？", options: ["甜橙", "艾草", "茶樹", "尤加利"], answer: 0, note: "甜橙明亮圓潤，而且容易和花草、木質等其他氣味自然融合。" },
+      { plantId: "lavender", q: "辨認薰衣草植物外觀時，最明顯的部位特徵是什麼？", options: ["扁平厚重的大葉片", "細長花莖頂端成串的小花穗", "帶有硬刺的木質果實", "橘紅色的圓形果皮"], answer: 1, note: "薰衣草多呈現灰綠色細葉與向上挺立的串狀花穗。" },
+      { plantId: "calendula", q: "下列哪種做法最適合運用乾燥金盞花瓣？", options: ["當作金屬模具", "用於植物浸泡油素材或手作配色", "當作建築塗料", "直接代替蜂蠟成型"], answer: 1, note: "乾燥金盞花瓣無法取代蠟體成型，但非常適合做視覺配色與浸泡素材。" },
+      { plantId: "chamomile", q: "洋甘菊的香氣除了柔和花草味之外，許多人常覺得還帶有一點點什麼氣息？", options: ["煙燻炭味", "清爽微甜的果韻", "濃重辛辣胡椒味", "鹹味海風"], answer: 1, note: "洋甘菊氣味溫順，常讓人聯想到淡淡的蘋果或清甜花草感。" },
+      { plantId: "tea-tree", q: "在 Do it 的三大課程系列中，茶樹的潔淨氣息最適合融入哪一類日常場景？", options: ["沐浴淨化時光", "甜點烘焙教學", "木工家具製作", "皮革染色體驗"], answer: 0, note: "茶樹常被運用於植萃胺基酸潔顏慕斯等日常清潔體驗，呼應「沐浴淨化時光」。" },
+      { plantId: "mugwort", q: "乾燥艾草在外觀顏色上最常呈現什麼特徵？", options: ["亮粉紅色", "暗綠偏灰白的柔軟葉片", "透明玻璃狀", "鮮豔寶藍色"], answer: 1, note: "艾草葉背多帶銀灰白色絨毛，乾燥後呈現低調溫潤的灰綠色調。" },
+      { plantId: "rose", q: "閱讀植物與手作香氛介紹時，下列哪一種態度最正確？", options: ["把它當作可治療疾病的處方", "當作植物辨識與日常香氛知識參考", "完全不需要核對資料來源", "忽略自身對成分的偏好與敏感"], answer: 1, note: "植物與精油素材僅作生活香氛與認識植物使用，不應宣稱療效，且需留意自身膚況與資料核對。" },
+    ];
+
+    let schoolState = {
+      mode: "challenge",
+      deck: [],
+      step: 0,
+      selected: null,
+      score: 0,
+      finished: false,
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function switchSchoolMode(mode) {
+      schoolState.mode = mode;
+      const challengeBtn = document.getElementById("school-mode-challenge");
+      const atlasBtn = document.getElementById("school-mode-atlas");
+      const isChallenge = mode === "challenge";
+
+      challengeBtn.classList.toggle("is-active", isChallenge);
+      challengeBtn.setAttribute("aria-selected", String(isChallenge));
+      atlasBtn.classList.toggle("is-active", !isChallenge);
+      atlasBtn.setAttribute("aria-selected", String(!isChallenge));
+
+      if (isChallenge) {
+        if (schoolState.deck.length === 0) {
+          renderSchoolChallengeIntro();
+        } else if (schoolState.finished) {
+          renderSchoolSummary();
+        } else {
+          renderSchoolQuestion();
+        }
+      } else {
+        renderPlantAtlas();
+      }
+    }
+
+    function renderSchoolChallengeIntro() {
+      const mount = document.getElementById("school-mount");
+      if (!mount) return;
+      mount.innerHTML = `
+        <div class="space-y-12">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <figure>
+              <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                <img src="./Do_it_植物小學堂圖片素材/plant-mint.png" alt="薄荷" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="mt-2.5 text-[14px] text-ink">薄荷 <span class="text-ink-muted text-[12px]">Mint</span></figcaption>
+            </figure>
+            <figure>
+              <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                <img src="./Do_it_植物小學堂圖片素材/plant-rosemary.png" alt="迷迭香" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="mt-2.5 text-[14px] text-ink">迷迭香 <span class="text-ink-muted text-[12px]">Rosemary</span></figcaption>
+            </figure>
+            <figure>
+              <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                <img src="./Do_it_植物小學堂圖片素材/plant-eucalyptus.png" alt="尤加利" class="w-full h-full object-cover" />
+              </div>
+              <figcaption class="mt-2.5 text-[14px] text-ink">尤加利 <span class="text-ink-muted text-[12px]">Eucalyptus</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="pt-6 border-t border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <p class="text-[15px] text-ink-muted max-w-[32em]">
+              每次從 20 題題庫中隨機抽出 5 題，答題後立即顯示植物特色、日常用途與 Do it 手作課程連結。
+            </p>
+            <div class="flex flex-wrap items-center gap-5 shrink-0">
+              <button
+                type="button"
+                onclick="startSchoolChallenge()"
+                class="px-7 py-3.5 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+              >
+                抽五題開始挑戰
+              </button>
+              <button
+                type="button"
+                onclick="switchSchoolMode('atlas')"
+                class="editorial-link text-[14px] text-ink"
+              >
+                先逛植物圖鑑
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSchoolChallenge() {
+      schoolState.deck = shuffleArray(SCHOOL_QUESTIONS).slice(0, 5);
+      schoolState.step = 0;
+      schoolState.selected = null;
+      schoolState.score = 0;
+      schoolState.finished = false;
+      renderSchoolQuestion();
+    }
+
+    function renderSchoolQuestion() {
+      const mount = document.getElementById("school-mount");
+      if (!mount) return;
+      const item = schoolState.deck[schoolState.step];
+      const plant = PLANTS_DATA.find(p => p.id === item.plantId);
+      const answered = schoolState.selected !== null;
+      const pct = ((schoolState.step + 1) / 5) * 100;
+      const rec = plant ? findCourseById(plant.courseId) : null;
+
+      const optionsHtml = item.options.map((opt, idx) => {
+        let stateClass = "";
+        let badge = "";
+        if (answered) {
+          if (idx === item.answer) {
+            stateClass = "is-correct";
+            badge = `<span class="text-[12px] text-olive font-medium shrink-0">正確</span>`;
+          } else if (idx === schoolState.selected) {
+            stateClass = "is-wrong";
+            badge = `<span class="text-[12px] text-[#8E4A3B] font-medium shrink-0">你的選擇</span>`;
+          }
+        }
+        return `
+          <button
+            type="button"
+            ${answered ? "disabled" : ""}
+            onclick="answerSchoolQuestion(${idx})"
+            class="option-row ${stateClass} w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 disabled:cursor-default"
+          >
+            <span class="text-[15px] text-ink">${opt}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = answered ? `
+        <div class="bg-linen border border-rule p-6 rounded-[2px] space-y-3">
+          <p class="font-serif text-[18px] text-ink">
+            ${schoolState.selected === item.answer ? "答對了！" : `正確答案是「${item.options[item.answer]}」`}
+          </p>
+          <p class="text-[14px] leading-[1.85] text-ink-muted">${item.note}</p>
+          ${plant && rec ? `
+            <div class="pt-3 border-t border-rule flex flex-wrap items-center gap-6 text-[13px]">
+              <button type="button" onclick="openPlantDrawer('${plant.id}', this)" class="editorial-link text-ink">
+                認識「${plant.name}」
+              </button>
+              <button type="button" onclick="openCourseDrawer('${rec.course.id}', this)" class="editorial-link text-olive font-medium">
+                相關課程：${rec.course.title}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      ` : "";
+
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            ${plant ? (answered ? `
+              <figure>
+                <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                  <img src="${plant.imageUrl}" alt="${plant.name}（${plant.en}）" class="w-full h-full object-cover" />
+                </div>
+                <figcaption class="mt-2.5 flex items-baseline justify-between border-t border-rule pt-2 text-[13px]">
+                  <span class="font-serif text-ink">${plant.name}</span>
+                  <span class="text-ink-muted text-[12px]">${plant.en}</span>
+                </figcaption>
+              </figure>
+            ` : `
+              <div class="aspect-[4/3] bg-linen border border-rule rounded-[2px] p-8 flex flex-col items-center justify-center text-center space-y-2">
+                <span class="font-serif text-[20px] text-ink">先猜猜看</span>
+                <span class="text-[13px] leading-[1.7] text-ink-muted max-w-[16em]">作答後會揭曉植物實拍圖、辨識特色與對應的手作課程。</span>
+              </div>
+            `) : ""}
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2.5">
+              <div class="flex items-baseline justify-between text-[13px] text-ink-muted">
+                <span>挑戰第 ${schoolState.step + 1} / 5 題</span>
+                <span>目前已答對 ${schoolState.score} 題</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-[22px] sm:text-[26px] font-medium leading-[1.45] text-ink">
+              ${item.q}
+            </h3>
+
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+
+            ${feedbackHtml}
+
+            ${answered ? `
+              <div class="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onclick="nextSchoolQuestion()"
+                  class="px-7 py-3 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+                >
+                  ${schoolState.step === 4 ? "查看本次成績" : "下一題"}
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerSchoolQuestion(idx) {
+      if (schoolState.selected !== null) return;
+      schoolState.selected = idx;
+      if (idx === schoolState.deck[schoolState.step].answer) {
+        schoolState.score += 1;
+      }
+      renderSchoolQuestion();
+    }
+
+    function nextSchoolQuestion() {
+      if (schoolState.step < 4) {
+        schoolState.step += 1;
+        schoolState.selected = null;
+        renderSchoolQuestion();
+      } else {
+        schoolState.finished = true;
+        renderSchoolSummary();
+      }
+    }
+
+    function renderSchoolSummary() {
+      const mount = document.getElementById("school-mount");
+      if (!mount) return;
+      const msg = schoolState.score === 5
+        ? "五題全部答對，你對這幾種日常香草非常熟悉。"
+        : schoolState.score >= 3
+          ? "表現很不錯，再多逛逛植物圖鑑就能認識所有植物。"
+          : "剛開始認識也沒關係，打開植物圖鑑看看每一種植物的特徵吧。";
+
+      mount.innerHTML = `
+        <div class="max-w-2xl space-y-6">
+          <p class="text-[13px] tracking-[0.08em] text-wood-ink">本輪挑戰完成</p>
+          <h3 class="font-serif text-[32px] sm:text-[40px] font-medium text-ink">
+            答對 ${schoolState.score} / 5 題
+          </h3>
+          <p class="text-[15px] leading-[1.85] text-ink-muted">${msg}</p>
+          <div class="pt-4 flex flex-wrap items-center gap-6">
+            <button
+              type="button"
+              onclick="startSchoolChallenge()"
+              class="px-7 py-3.5 bg-olive hover:bg-olive-dark text-paper text-[14px] tracking-[0.08em] font-medium rounded-[2px] transition-colors"
+            >
+              再抽一組五題
+            </button>
+            <button
+              type="button"
+              onclick="switchSchoolMode('atlas')"
+              class="editorial-link text-[14px] text-ink"
+            >
+              瀏覽十種植物圖鑑
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlantAtlas() {
+      const mount = document.getElementById("school-mount");
+      if (!mount) return;
+
+      mount.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10">
+          ${PLANTS_DATA.map(plant => `
+            <article class="group">
+              <button
+                type="button"
+                onclick="openPlantDrawer('${plant.id}', this)"
+                class="block w-full text-left"
+                aria-label="查看「${plant.name}」植物介紹"
+              >
+                <div class="photo-frame aspect-[4/3] rounded-[2px]">
+                  <img
+                    src="${plant.imageUrl}"
+                    alt="${plant.name}（${plant.en}）"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="pt-3 border-t border-rule mt-3 flex items-baseline justify-between gap-2">
+                  <span class="font-serif text-[17px] text-ink group-hover:text-olive transition-colors">${plant.name}</span>
+                  <span class="text-[11px] text-ink-muted tracking-[0.03em]">${plant.en}</span>
+                </div>
+                <p class="mt-1.5 text-[12px] leading-[1.6] text-ink-muted">${plant.scent}</p>
+              </button>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeCourseDrawer();
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", initSite);
+  </script>
+</body>
+</html>
